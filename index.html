@@ -19,23 +19,23 @@
   </head>
   <body>
     <header class="bg-green-600 py-3 text-white">
-      <nav class="flex justify-between px-11 items-center">
+      <nav class="flex justify-between px-4 lg:px-11 items-center">
         <div class="flex gap-2">
           <img
-            class="w-6"
+            class="w-4 lg:w-6"
             src="https://img.icons8.com/?size=100&id=6thNdh34W0KQ&format=png&color=000000"
             alt=""
           />
-          <h1 class="text-[20px] font-semibold">Green Earth</h1>
+          <h1 class="text-[15px] lg:text-[20px] font-medium lg:font-semibold">Green Earth</h1>
         </div>
-        <ul class="flex gap-6">
-          <li class="hover:cursor-pointer hover:text-black hover:border-b-2">
+        <ul class="flex flex-col lg:flex-row gap-2 items-center lg:gap-6">
+          <li class= "text-[13px] lg:text-[16px] hover:cursor-pointer hover:text-black hover:border-b-2">
             About
           </li>
-          <li class="hover:cursor-pointer hover:text-black hover:border-b-2">
+          <li class="text-[13px] lg:text-[16px] hover:cursor-pointer hover:text-black hover:border-b-2">
             Gallery
           </li>
-          <li class="hover:cursor-pointer hover:text-black hover:border-b-2">
+          <li class="text-[13px] lg:text-[16px] hover:cursor-pointer hover:text-black hover:border-b-2">
             Plant a Tree
           </li>
         </ul>
@@ -49,11 +49,11 @@
       </nav>
     </header>
 
-    <section class="flex justify-between items-center bg-[#cff0dc]">
-      <figure>
+    <section class="lg:flex justify-between items-center bg-[#cff0dc]">
+      <figure class="hidden lg:block">
         <img src="./assets/hero-leaf1.png" alt="leaf img" />
       </figure>
-      <div class="text-center space-y-2">
+      <div class="text-center space-y-2 px-6 py-7">
         <h1 class="font-bold text-4xl">Plant a Tree, Grow a Future</h1>
         <p class="text-gray-600 text-sm">
           Join our mission to plant 1 million trees and make the Earth greener
@@ -67,33 +67,35 @@
           </button>
         </div>
       </div>
-      <figure>
+      <figure class="hidden lg:block">
         <img src="./assets/hero-leaf2.png" alt="" />
       </figure>
     </section>
 
     <main class="bg-[#f0fdf4]">
-      <section class="w-7/12 mx-auto py-10 flex-col-reverse">
+      <section class="lg:w-7/12 mx-auto py-10 flex-col-reverse">
         <h1 class="font-semibold text-center text-3xl my-9">
           About the Campaign
         </h1>
-        <div class="flex items-center justify-center gap-5">
-          <img class="flex-1 w-[30px]" src="./assets/about.png" alt="" />
-          <div class="flex-1 ml-7">
-            <p class="text-gray-600 text-sm mb-5">
+        <div
+          class="flex flex-col px-4 lg:flex lg:flex-row items-center justify-center gap-5"
+        >
+          <img
+            class="lg:flex-1 w-[300px] lg:w-[400px]"
+            src="./assets/about.png"
+            alt="leaf image"
+          />
+          <div class="lg:flex-1 ml-7">
+            <p class="text-gray-600 text-sm lg:text-xs mb-5">
               Green Earth is a global tree plantation initiative dedicated to
               fighting climate change. Since our start, we've planted over
               500,000 trees worldwide. By joining our campaign, you help restore
               forests, create habitats for wildlife, and combat global warming.
             </p>
-            <ul class="list-disc">
-              <li class="text-gray-600 text-sm">
-                Restoration of natural habitats
-              </li>
-              <li class="text-gray-600 text-sm">Improvement of air quality</li>
-              <li class="text-gray-600 text-sm">
-                Support for local communities
-              </li>
+            <ul class="list-disc text-sm lg:text-xs mb-5">
+              <li class="text-gray-600">Restoration of natural habitats</li>
+              <li class="text-gray-600">Improvement of air quality</li>
+              <li class="text-gray-600">Support for local communities</li>
             </ul>
           </div>
         </div>
