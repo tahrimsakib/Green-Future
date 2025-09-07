@@ -3,6 +3,7 @@ const cardContainer = document.getElementById("cardContainer");
 const mymodel = document.getElementById("my_modal_5");
 
 const loadAllCard = () => {
+  loading(true);
   fetch("https://openapi.programming-hero.com/api/plants")
     .then((res) => res.json())
     .then((data) => {
@@ -37,7 +38,18 @@ const loadAllCard = () => {
 
         `;
       });
+      loading(false);
     });
+};
+
+const loading = (load) => {
+  if (load === true) {
+    document.getElementById("loading").classList.remove("hidden");
+    document.getElementById("cardContainer").classList.add("hidden");
+  } else {
+    document.getElementById("cardContainer").classList.remove("hidden");
+    document.getElementById("loading").classList.add("hidden");
+  }
 };
 
 const loadCatagories = () => {
@@ -47,11 +59,13 @@ const loadCatagories = () => {
       const categories = data.categories;
       categories.forEach((category) => {
         CategoriesCont.innerHTML += `
+             <div class=" ">
              <button id="${category.id} "
-              class="text-[#1F2937] font-normal text-sm px-1 hover:bg-green-600 w-full text-left py-2 rounded-lg cursor-pointer border border-gray-300 hover:text-white"
+              class=" text-[#1F2937] font-normal text-sm px-1 hover:bg-green-600 w-full text-left py-2 rounded-lg cursor-pointer border border-gray-300 hover:text-white"
             >
               ${category.category_name}
             </button>
+             </div>
             
             `;
       });
@@ -71,6 +85,7 @@ const loadCatagories = () => {
 };
 
 const loadCard = (cardId) => {
+  loading(true);
   fetch(`https://openapi.programming-hero.com/api/category/${cardId}`)
     .then((res) => res.json())
     .then((data) => {
@@ -82,7 +97,7 @@ const loadCard = (cardId) => {
       plants.forEach((plant) => {
         // console.log(plant)
         cardContainer.innerHTML += `
-        <div class="bg-white p-4 rounded-xl shadow-lg">
+        <div class="bg-white p-2 rounded-xl shadow-lg">
               <figure class=" rounded-xl">
                 <img class="w-full h-48 object-cover rounded-xl" src="${plant.image}" alt="${plant.name}" 
               </figure>
@@ -106,10 +121,12 @@ const loadCard = (cardId) => {
             </div>
         `;
       });
+      loading(false);
     });
 };
 
 const loadTreeDetails = (id) => {
+  loading(true);
   fetch(`https://openapi.programming-hero.com/api/plant/${id}`)
     .then((res) => res.json())
     .then((d) => showDetails(d.plants));
@@ -129,12 +146,11 @@ const showDetails = (de) => {
                 <span class="font-bold">Description: </span> ${de.description}
               </p>
              </div>
-    
-    
     `;
+
+  loading(false);
   document.getElementById("my_modal_5").showModal();
 };
 
 loadAllCard();
 loadCatagories();
-// loadTreeDetails();
