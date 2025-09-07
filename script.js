@@ -1,4 +1,5 @@
 const CategoriesCont = document.getElementById("CategoriesCont");
+const cardContainer = document.getElementById("cardContainer");
 
 const loadCatagories = () => {
   fetch("https://openapi.programming-hero.com/api/categories")
@@ -20,19 +21,54 @@ const loadCatagories = () => {
             `;
       });
 
-      //   localName:
-
       CategoriesCont.addEventListener("click", (e) => {
         const allbutton = document.querySelectorAll("button");
         allbutton.forEach((button) => {
           button.classList.remove("bg-green-700");
         });
 
-        // console.log(e);
         if (e.target.localName === "button") {
           e.target.classList.add("bg-green-700");
-          //   loadNews(e.target.id);
+          loadCard(e.target.id);
         }
+      });
+    });
+};
+
+const loadCard = (cardId) => {
+  fetch(`https://openapi.programming-hero.com/api/category/${cardId}`)
+    .then((res) => res.json())
+    .then((data) => {
+      // console.log(data.plants)
+
+      const plants = data.plants;
+      cardContainer.innerHTML = "";
+
+      plants.forEach((plant) => {
+        cardContainer.innerHTML += `
+        <div class="bg-white p-4 rounded-xl">
+              <figure class="bg-gray-200 rounded-xl">
+                ${plant.image}
+              </figure>
+              <h3 class="font-semibold text-base my-3">${plant.name} </h3>
+              <p class="text-gray-700 text-xs">
+                ${plant.description}
+              </p>
+              <div class="flex justify-between my-4">
+                <div
+                  class="bg-[#dcfce7] text-sm rounded-xl font-semibold text-green-800 px-3 py-1"
+                >
+                  ${plant.category}
+                </div>
+                <p class="font-bold text-sm">৳ <span>${plant.price}</span></p>
+              </div>
+              <button
+                class="w-full text-sm bg-[#15803d] text-white font-semibold rounded-2xl py-2 cursor-pointer hover:bg-green-900"
+              >
+                Add to Cart
+              </button>
+            </div>
+        `;
       });
     });
 };
