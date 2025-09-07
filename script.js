@@ -10,9 +10,9 @@ const loadallCard = () => {
       const alldata = data.plants;
       alldata.forEach((singleData) => {
         cardContainer.innerHTML += `
-        <div class="bg-white p-4 rounded-xl">
-              <figure class=" rounded-xl">
-                <img src="${singleData.image}" alt="${singleData.name}" 
+        <div class="bg-white p-2 rounded-xl shadow-lg">
+              <figure class=" rounded-xl w-fit">
+                <img class="w-full h-48 object-cover rounded-xl" src="${singleData.image}" alt="${singleData.name}" 
               </figure>
               <h3 class="font-semibold text-base my-3">${singleData.name} </h3>
               <p class="text-gray-700 text-xs">
@@ -46,7 +46,7 @@ const loadCatagories = () => {
       categories.forEach((category) => {
         CategoriesCont.innerHTML += `
              <button id="${category.id} "
-              class="text-[#1F2937] font-normal text-sm px-1 hover:bg-green-600 w-full text-left py-2 rounded-lg cursor-pointer hover:text-white"
+              class="text-[#1F2937] font-normal text-sm px-1 hover:bg-green-600 w-full text-left py-2 rounded-lg cursor-pointer border border-gray-300 hover:text-white"
             >
               ${category.category_name}
             </button>
@@ -79,7 +79,7 @@ const loadCard = (cardId) => {
 
       plants.forEach((plant) => {
         cardContainer.innerHTML += `
-        <div class="bg-white p-4 rounded-xl">
+        <div class="bg-white p-4 rounded-xl shadow-lg">
               <figure class=" rounded-xl">
                 <img src="${plant.image}" alt="${plant.name}" 
               </figure>
