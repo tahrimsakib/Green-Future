@@ -1,6 +1,9 @@
 const CategoriesCont = document.getElementById("CategoriesCont");
 const cardContainer = document.getElementById("cardContainer");
 const mymodel = document.getElementById("my_modal_5");
+const yourCart = document.getElementById("yourCart");
+
+let addToCartBox = [];
 
 const loadAllCard = () => {
   loading(true);
@@ -13,7 +16,8 @@ const loadAllCard = () => {
       alldata.forEach((singleData) => {
         // console.log(singleData);
         cardContainer.innerHTML += `
-        <div class="bg-white p-2 rounded-xl shadow-lg">
+        <div id="${singleData.id}"
+         class="bg-white p-2 rounded-xl shadow-lg">
               <figure class=" rounded-xl w-fit">
                 <img class="w-full h-48 object-cover rounded-xl" src="${singleData.image}" alt="${singleData.name}" 
               </figure>
@@ -30,7 +34,7 @@ const loadAllCard = () => {
                 <p class="font-bold text-sm">৳ <span>${singleData.price}</span></p>
               </div>
               <button 
-                class="w-full text-sm bg-[#15803d] text-white font-semibold rounded-2xl py-2 cursor-pointer hover:bg-green-900"
+                class="addToCart w-full text-sm bg-green-700 text-white font-semibold rounded-2xl py-2 cursor-pointer hover:bg-green-800"
               >
                 Add to Cart
               </button>
@@ -61,7 +65,7 @@ const loadCatagories = () => {
         CategoriesCont.innerHTML += `
              <div class=" ">
              <button id="${category.id} "
-              class=" text-[#1F2937] font-normal text-sm px-1 hover:bg-green-600 w-full text-left py-2 rounded-lg cursor-pointer border border-gray-300 hover:text-white"
+              class=" text-[#1F2937] font-normal text-sm px-1 hover:bg-green-700 w-full text-left py-2 rounded-lg cursor-pointer border border-gray-300 hover:text-white"
             >
               ${category.category_name}
             </button>
@@ -97,7 +101,7 @@ const loadCard = (cardId) => {
       plants.forEach((plant) => {
         // console.log(plant)
         cardContainer.innerHTML += `
-        <div class="bg-white p-2 rounded-xl shadow-lg">
+        <div id='${plant.id}' class="bg-white p-2 rounded-xl shadow-lg">
               <figure class=" rounded-xl">
                 <img class="w-full h-48 object-cover rounded-xl" src="${plant.image}" alt="${plant.name}" 
               </figure>
@@ -113,8 +117,8 @@ const loadCard = (cardId) => {
                 </div>
                 <p class="font-bold text-sm">৳ <span>${plant.price}</span></p>
               </div>
-              <button
-                class="w-full text-sm bg-[#15803d] text-white font-semibold rounded-2xl py-2 cursor-pointer hover:bg-green-900"
+              <button 
+                class="addToCart w-full text-sm bg-green-700 text-white font-semibold rounded-2xl py-2 cursor-pointer hover:bg-green-800"
               >
                 Add to Cart
               </button>
@@ -141,7 +145,7 @@ const showDetails = (de) => {
                <h1 class="font-semibold text-2xl">${de.name} </h1>
               <img class="w-full h-48 object-cover rounded-xl" src="${de.image} " alt="" />
               <p><span class="font-bold">Category: </span>${de.category}</p>
-              <p><span class="font-bold">Price: </span>$<span>${de.price}</span></p>
+              <p><span class="font-bold">Price: </span>৳ <span>${de.price}</span></p>
               <p>
                 <span class="font-bold">Description: </span> ${de.description}
               </p>
@@ -150,6 +154,83 @@ const showDetails = (de) => {
 
   loading(false);
   document.getElementById("my_modal_5").showModal();
+};
+
+cardContainer.addEventListener("click", (e) => {
+  if (e.target.innerText === "Add to Cart") {
+    handlecart(e);
+    // console.log(addToCartBox)
+  }
+
+  // console.log(e.target.classList)
+});
+
+const handlecart = (e) => {
+  const name = e.target.parentNode.children[1].innerText;
+  const tk = parseInt(
+    e.target.parentNode.children[3].children[1].children[0].innerText
+  );
+  const id = e.target.parentNode.parentNode.id;
+
+  const findItem = addToCartBox.find((item) => item.id === id);
+
+  if (findItem) {
+    findItem.quantity += 1;
+  } else {
+    addToCartBox.push({
+      title: name,
+      id: id,
+      tk: tk,
+      quantity: 1,
+    });
+  }
+
+  // console.log(addToCartBox)
+  showCart(addToCartBox);
+};
+
+const showCart = (addToCartBox) => {
+  yourCart.innerHTML = "";
+
+  yourCart.innerHTML += `<h2 class="font-semibold text-lg mb-2">Your Cart</h2>`;
+
+  let totalTk = 0;
+
+  addToCartBox.forEach((cart) => {
+    const itemTotal = cart.tk * cart.quantity;
+    totalTk += itemTotal;
+
+    yourCart.innerHTML += `
+     <div class="bg-[#f0fdf4] p-2 flex justify-between items-center mb-2">
+              <div class="text-sm">
+                <h4>${cart.title}</h4>
+                <h4>
+                  ৳ <span>${cart.tk}</span> <i class="fa-solid fa-xmark"></i> <span>${cart.quantity}</span>
+                </h4>
+              </div>
+              <div onclick="deleteCart('${cart.id}')" class="text-red-700 cursor-pointer">
+                <i class="fa-regular fa-circle-xmark"></i>
+              </div>
+            </div>
+    `;
+  });
+
+  if (addToCartBox.length > 0) {
+    yourCart.innerHTML += `
+      <div class="border-t-2 border-gray-300 pt-2 mt-2">
+        <div class="flex justify-between items-center font-semibold text-base">
+          <span>Total:</span>
+          <span>৳${totalTk}</span>
+        </div>
+      </div>
+    `;
+  }
+};
+
+const deleteCart = (cartId) => {
+  addToCartBox = addToCartBox.filter((cart) => cart.id !== cartId);
+  showCart(addToCartBox);
+  // console.log(addToCartBox);
 };
 
 loadAllCard();

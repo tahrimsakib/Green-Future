@@ -16,6 +16,11 @@
       type="text/css"
     />
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <script
+      src="https://kit.fontawesome.com/992a324739.js"
+      crossorigin="anonymous"
+    ></script>
   </head>
   <body>
     <header class="bg-green-600 py-3 text-white">
@@ -100,16 +105,20 @@
 
           <div
             id="cardContainer"
-            class="lg:col-span-7 grid lg:grid-rows-2 lg:grid-cols-3 gap-4 "
+            class="lg:col-span-7 grid lg:grid-rows-2 lg:grid-cols-3 gap-4"
           ></div>
+
           <div
             id="loading"
             class="lg:col-span-7 flex justify-center items-center hidden"
           >
-            <span class="loading loading-dots loading-xl"></span>
+            <span class="loading loading-spinner loading-md"></span>
           </div>
 
-          <div class="lg:col-span-2 bg-white rounded-lg p-2">
+          <div
+            id="yourCart"
+            class="lg:col-span-2 bg-white rounded-lg p-2 space-y-2"
+          >
             <h2 class="font-semibold text-lg">Your Cart</h2>
           </div>
         </div>
