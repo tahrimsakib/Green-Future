@@ -26,6 +26,7 @@ Arrow functions is a shorter syntax for writing functions
 ```js
 const add = (a, b) => a + b;
 ```
+---
 
 ## 4. How does destructuring assignment work in ES6?
 
@@ -45,6 +46,7 @@ const { name, age } = { name: "rakib", age: 20 };
 console.log(name, age);
 
 ```
+---
 
 ## 5. Explain template literals in ES6. How are they different from string concatenation?
 
