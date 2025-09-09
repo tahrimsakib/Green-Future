@@ -10,16 +10,13 @@ const loadAllCard = () => {
   fetch("https://openapi.programming-hero.com/api/plants")
     .then((res) => res.json())
     .then((data) => {
-      //   console.log(data.plants);
-
       const alldata = data.plants;
       alldata.forEach((singleData) => {
-        // console.log(singleData);
         cardContainer.innerHTML += `
         <div id="${singleData.id}"
-         class="bg-white p-2 rounded-xl shadow-lg">
-              <figure class=" rounded-xl w-fit">
-                <img class="w-full h-48 object-cover rounded-xl" src="${singleData.image}" alt="${singleData.name}" 
+         class="bg-white p-2 rounded-md shadow-lg">
+              <figure class=" w-fit">
+                <img class="w-full h-48 object-cover " src="${singleData.image}" alt="${singleData.name}" 
               </figure>
               <h3 onclick="loadTreeDetails(${singleData.id})" class="font-semibold cursor-pointer text-base my-3">${singleData.name} </h3>
               <p class="text-gray-700 text-xs">
@@ -34,12 +31,11 @@ const loadAllCard = () => {
                 <p class="font-bold text-sm">৳ <span>${singleData.price}</span></p>
               </div>
               <button 
-                class="addToCart w-full text-sm bg-green-700 text-white font-semibold rounded-2xl py-2 cursor-pointer hover:bg-green-800"
+                class="addToCart w-full text-sm bg-green-700 text-white font-semibold rounded-md py-2 cursor-pointer hover:bg-green-800"
               >
                 Add to Cart
               </button>
             </div>
-
         `;
       });
       loading(false);
@@ -65,7 +61,7 @@ const loadCatagories = () => {
         CategoriesCont.innerHTML += `
              <div class=" ">
              <button id="${category.id} "
-              class=" text-[#1F2937] font-normal text-sm px-1 hover:bg-green-700 w-full text-left py-2 rounded-lg cursor-pointer border border-gray-300 hover:text-white"
+              class=" text-[#1F2937] font-normal text-sm px-1 hover:bg-green-700 w-full text-left py-2  cursor-pointer border rounded-md border-gray-300 hover:text-white"
             >
               ${category.category_name}
             </button>
@@ -93,17 +89,14 @@ const loadCard = (cardId) => {
   fetch(`https://openapi.programming-hero.com/api/category/${cardId}`)
     .then((res) => res.json())
     .then((data) => {
-      // console.log(data.plants)
-
       const plants = data.plants;
       cardContainer.innerHTML = "";
 
       plants.forEach((plant) => {
-        // console.log(plant)
         cardContainer.innerHTML += `
-        <div id='${plant.id}' class="bg-white p-2 rounded-xl shadow-lg">
-              <figure class=" rounded-xl">
-                <img class="w-full h-48 object-cover rounded-xl" src="${plant.image}" alt="${plant.name}" 
+        <div id='${plant.id}' class="bg-white p-2 rounded-md shadow-lg">
+              <figure class="">
+                <img class="w-full h-48 object-cover " src="${plant.image}" alt="${plant.name}" 
               </figure>
               <h3 onclick="loadTreeDetails(${plant.id})" class="font-semibold cursor-pointer text-base my-3">${plant.name} </h3>
               <p class="text-gray-700 text-xs">
@@ -118,7 +111,7 @@ const loadCard = (cardId) => {
                 <p class="font-bold text-sm">৳ <span>${plant.price}</span></p>
               </div>
               <button 
-                class="addToCart w-full text-sm bg-green-700 text-white font-semibold rounded-2xl py-2 cursor-pointer hover:bg-green-800"
+                class="addToCart w-full text-sm bg-green-700 text-white font-semibold rounded-md py-2 cursor-pointer hover:bg-green-800"
               >
                 Add to Cart
               </button>
@@ -137,8 +130,6 @@ const loadTreeDetails = (id) => {
 };
 
 const showDetails = (de) => {
-  console.log(de);
-
   const detailsBox = document.getElementById("details-cont");
   detailsBox.innerHTML = `
     <div class="space-y-2">
@@ -159,10 +150,7 @@ const showDetails = (de) => {
 cardContainer.addEventListener("click", (e) => {
   if (e.target.innerText === "Add to Cart") {
     handlecart(e);
-    // console.log(addToCartBox)
   }
-
-  // console.log(e.target.classList)
 });
 
 const handlecart = (e) => {
@@ -173,6 +161,8 @@ const handlecart = (e) => {
   const id = e.target.parentNode.parentNode.id;
 
   const findItem = addToCartBox.find((item) => item.id === id);
+
+  alert(`${name} has been added to the cart`);
 
   if (findItem) {
     findItem.quantity += 1;
@@ -185,7 +175,6 @@ const handlecart = (e) => {
     });
   }
 
-  // console.log(addToCartBox)
   showCart(addToCartBox);
 };
 
@@ -201,10 +190,10 @@ const showCart = (addToCartBox) => {
     totalTk += itemTotal;
 
     yourCart.innerHTML += `
-     <div class="bg-[#f0fdf4] p-2 flex justify-between items-center mb-2">
+     <div class="bg-[#f0fdf4] p-1 flex justify-between items-center mb-2 border rounded-md border-gray-300">
               <div class="text-sm">
-                <h4>${cart.title}</h4>
-                <h4>
+                <h4 class ='font-semibold' >${cart.title}</h4>
+                <h4 class ='text-gray-500'>
                   ৳ <span>${cart.tk}</span> <i class="fa-solid fa-xmark"></i> <span>${cart.quantity}</span>
                 </h4>
               </div>
@@ -217,10 +206,10 @@ const showCart = (addToCartBox) => {
 
   if (addToCartBox.length > 0) {
     yourCart.innerHTML += `
-      <div class="border-t-2 border-gray-300 pt-2 mt-2">
-        <div class="flex justify-between items-center font-semibold text-base">
-          <span>Total:</span>
-          <span>৳${totalTk}</span>
+      <div class="border-t-1 border-gray-300 pt-2 mt-2">
+        <div class="flex  items-center font-semibold text-sm">
+          <span>Total: </span>
+          <span> ৳${totalTk}</span>
         </div>
       </div>
     `;
@@ -230,7 +219,6 @@ const showCart = (addToCartBox) => {
 const deleteCart = (cartId) => {
   addToCartBox = addToCartBox.filter((cart) => cart.id !== cartId);
   showCart(addToCartBox);
-  // console.log(addToCartBox);
 };
 
 loadAllCard();
